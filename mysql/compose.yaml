@@ -1,0 +1,18 @@
+services:
+  database:
+    image: mysql:latest
+    container_name: database-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass123
+      MYSQL_DATABASE: wordpress_db
+      MYSQL_USER: wp_user
+      MYSQL_PASSWORD: wppass123
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      webapp:
+        ipv4_address: 172.20.0.2
+
+volumes:
+  db_data:

@@ -1,0 +1,11 @@
+include:
+  - wordpress/compose.yaml
+  - mysql/compose.yaml
+
+networks:
+  webapp:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/28
+          gateway: 172.20.0.1
